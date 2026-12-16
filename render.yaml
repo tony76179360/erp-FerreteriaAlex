@@ -1,34 +1,41 @@
-databases:
-  - name: erp-ferreteria-demo-db
-    plan: free
-    databaseName: erp_demo
-    user: erp_demo
+# Blueprint de Render para la API demo (plan free).
+#
+# La base de datos PostgreSQL vive en Neon (https://neon.tech) porque el
+# PostgreSQL gratuito de Render caduca a los 30 días.
+#
+# Uso:
+#   1. Crea el proyecto en Neon y carga database/schema.sql + database/seed-demo.sql.
+#   2. En Render: New > Blueprint > selecciona este repositorio.
+#   3. Render pedirá las variables marcadas con `sync: false`.
 
 services:
   - type: web
     name: erp-ferreteria-demo-api
     runtime: docker
     plan: free
+    region: oregon
     dockerContext: ./erp-backend/erp-backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/empresa
+    autoDeploy: true
     envVars:
+      # Cadena de conexión de Neon SIN usuario ni contraseña, por ejemplo:
+      #   postgresql://ep-xxxx.us-west-2.aws.neon.tech/neondb?sslmode=require
+      # También se acepta directamente en formato JDBC:
+      #   jdbc:postgresql://ep-xxxx.us-west-2.aws.neon.tech/neondb?sslmode=require
       - key: SPRING_DATASOURCE_URL
-        fromDatabase:
-          name: erp-ferreteria-demo-db
-          property: connectionString
+        sync: false
       - key: SPRING_DATASOURCE_USERNAME
-        fromDatabase:
-          name: erp-ferreteria-demo-db
-          property: user
+        sync: false
       - key: SPRING_DATASOURCE_PASSWORD
-        fromDatabase:
-          name: erp-ferreteria-demo-db
-          property: password
+        sync: false
       - key: SPRING_JPA_HIBERNATE_DDL_AUTO
         value: update
       - key: SERVER_PORT
         value: "10000"
+      # Límites para caber en el plan free de Render (512 MB RAM / 0.1 CPU).
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx280m -XX:MaxMetaspaceSize=112m -XX:ReservedCodeCacheSize=48m -XX:+UseSerialGC -Xss512k"
       # Claves de demostración (32 bytes exactos). No usar en producción.
       - key: APP_SECURITY_ENCRYPTION_KEY
         value: demo-encryption-key-32bytes-demo

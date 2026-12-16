@@ -195,11 +195,12 @@ Abre `http://localhost:5173` e inicia sesión con `demo` / `Demo2026!`.
 
 | Variable | Descripción | Ejemplo / valor demo |
 | :--- | :--- | :--- |
-| `SPRING_DATASOURCE_URL` | URL JDBC de PostgreSQL | `jdbc:postgresql://localhost:5432/erp_demo` |
+| `SPRING_DATASOURCE_URL` | URL de PostgreSQL. Acepta `jdbc:postgresql://...` o `postgresql://...` (el backend añade el prefijo `jdbc:`). Sin usuario ni contraseña embebidos | `jdbc:postgresql://localhost:5432/erp_demo` |
 | `SPRING_DATASOURCE_USERNAME` | Usuario de base de datos | `postgres` |
 | `SPRING_DATASOURCE_PASSWORD` | Contraseña de base de datos | _(definir)_ |
 | `SPRING_JPA_HIBERNATE_DDL_AUTO` | Estrategia de esquema | `update` |
-| `SERVER_PORT` | Puerto HTTP | `8080` |
+| `SERVER_PORT` | Puerto HTTP (en Render: `10000`) | `8080` |
+| `JAVA_TOOL_OPTIONS` | Opciones de la JVM (en Render free: `-Xmx280m -XX:MaxMetaspaceSize=112m -XX:ReservedCodeCacheSize=48m -XX:+UseSerialGC -Xss512k`) | _(opcional en local)_ |
 | `APP_SECURITY_ENCRYPTION_KEY` | Clave AES-256 (32 bytes) para campos de entidades | `demo-encryption-key-32bytes-demo` |
 | `APP_ENCRYPTION_KEY` | Clave AES-256-GCM (32 bytes) para credenciales SUNAT/SMTP | `demo-encryption-key-32bytes-demo` |
 | `APP_SEED_ADMIN_USERNAME` | Usuario inicial si la tabla está vacía | `demo` |
@@ -221,32 +222,75 @@ Abre `http://localhost:5173` e inicia sesión con `demo` / `Demo2026!`.
 
 ## Despliegue de la demo
 
-### Backend + PostgreSQL en Render
+Arquitectura recomendada, con planes gratuitos y sin tocar el entorno de producción:
 
-El archivo `render.yaml` define un Blueprint con:
-- PostgreSQL gestionado (`erp-ferreteria-demo-db`).
-- Web service Docker (`erp-ferreteria-demo-api`) usando `erp-backend/erp-backend/Dockerfile`.
-- Variables de entorno demo y claves de ejemplo.
+| Componente | Servicio | Plan |
+| :--- | :--- | :--- |
+| Base de datos PostgreSQL | Neon (https://neon.tech) | Free |
+| API Spring Boot (Docker) | Render (https://render.com) | Free: 512 MB RAM, 0.1 CPU, se duerme a los 15 min sin tráfico |
+| Frontend estático (Vite) | Vercel (https://vercel.com) | Hobby |
 
-1. Sube el repositorio a GitHub.
-2. En Render: **New → Blueprint** y selecciona el repositorio.
-3. Render crea la base y el servicio; al primer arranque Hibernate crea las tablas y `DataSeeder` crea el usuario `demo`. El backend convierte automáticamente la cadena `postgresql://...` entregada por Render al formato JDBC que necesita Spring Boot.
-4. Opcionalmente carga `database/seed-demo.sql` en la base de Render para poblar productos, clientes y ventas de ejemplo:
+> **Importante:** crea proyectos nuevos. No reutilices el proyecto de Vercel de producción (`erp-ferreteria-rose`) ni el backend local de la ferretería: el portal de producción tiene rutas `/consulta` impresas en comprobantes reales. El PostgreSQL gratuito de Render caduca a los 30 días, por eso la demo usa Neon.
+
+### 1. Base de datos en Neon
+
+1. Crea un proyecto en Neon y elige la región más cercana al backend (por ejemplo AWS `us-west-2` si Render está en `oregon`).
+2. Copia la cadena de conexión que muestra Neon, con esta forma:
+   `postgresql://USUARIO:CONTRASENA@HOST/DB?sslmode=require`
+3. Carga el esquema y los datos ficticios (requiere `psql`, cliente de PostgreSQL):
 
 ```bash
-psql "postgresql://USUARIO:PASSWORD@HOST:PUERTO/erp_demo?sslmode=require" -f database/seed-demo.sql
+psql "postgresql://USUARIO:CONTRASENA@HOST/DB?sslmode=require" -v ON_ERROR_STOP=1 -f database/schema.sql
+psql "postgresql://USUARIO:CONTRASENA@HOST/DB?sslmode=require" -v ON_ERROR_STOP=1 -f database/seed-demo.sql
 ```
 
-### Frontend en Vercel
+> Si no tienes `psql`, ejecuta el contenido de `database/schema.sql` y luego el de `database/seed-demo.sql` en el **SQL Editor** de la consola de Neon.
 
-1. Importa el repositorio en Vercel y selecciona `erp-frontend` como directorio raíz.
-2. Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
-3. Define las variables:
-   - `VITE_API_URL` = URL pública del backend en Render.
-   - `VITE_PUBLIC_APP_URL` = URL pública del frontend en Vercel.
-4. El archivo `erp-frontend/vercel.json` ya incluye el rewrite SPA.
+### 2. Backend en Render
 
-Una vez desplegado, reemplaza los enlaces de la sección **Demo en línea** de este README.
+1. En Render entra en **New → Blueprint** y selecciona el repositorio `tony76179360/erp-FerreteriaAlex`. Render lee `render.yaml` y crea el web service `erp-ferreteria-demo-api` con el `Dockerfile` de `erp-backend/erp-backend`.
+2. Cuando lo solicite (o después en **Environment**), define las variables secretas:
+
+| Variable | Valor |
+| :--- | :--- |
+| `SPRING_DATASOURCE_URL` | `postgresql://HOST/DB?sslmode=require` (sin `USUARIO:CONTRASENA@`) |
+| `SPRING_DATASOURCE_USERNAME` | Usuario de Neon |
+| `SPRING_DATASOURCE_PASSWORD` | Contraseña de Neon |
+
+   El backend convierte automáticamente el prefijo `postgresql://` a `jdbc:postgresql://`; también puedes pegar directamente la URL con prefijo `jdbc:`. El usuario y la contraseña van siempre en sus variables separadas.
+3. Espera el primer despliegue y comprueba que `https://<servicio>.onrender.com/api/empresa` devuelve `200` con los datos de `FERRETERÍA DEMO S.A.C.`.
+4. El plan free duerme el servicio tras 15 minutos sin tráfico: la primera petición puede tardar alrededor de un minuto en despertarlo. Al abrir la demo, espera ese primer arranque antes de iniciar sesión.
+
+> `render.yaml` ya fija `-Xmx280m` y metaspace reducido para caber en los 512 MB del plan free, además de `SERVER_PORT=10000` para que Render enrute el tráfico al puerto correcto.
+
+### 3. Frontend en Vercel
+
+1. En Vercel entra en **Add New → Project** e importa el repositorio `tony76179360/erp-FerreteriaAlex` como un proyecto nuevo.
+2. Configura el proyecto:
+   - **Root Directory**: `erp-frontend`
+   - **Framework Preset**: Vite
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+3. Define las variables de entorno (Production y Preview):
+
+| Variable | Valor |
+| :--- | :--- |
+| `VITE_API_URL` | `https://<servicio>.onrender.com` (sin barra final) |
+| `VITE_PUBLIC_APP_URL` | `https://<proyecto>.vercel.app` |
+| `VITE_EMISOR_RUC` | `20000000001` |
+| `VITE_EMISOR_RAZON_SOCIAL` | `FERRETERÍA DEMO S.A.C.` |
+| `VITE_DEMO_USERNAME` / `VITE_DEMO_PASSWORD` | `demo` / `Demo2026!` |
+
+   El resto de valores ficticios de `erp-frontend/.env.example` son opcionales: si no se definen, la app usa los valores por defecto del repositorio. Deja vacías `VITE_SUPABASE_URL` y `VITE_SUPABASE_BUCKET`.
+4. Despliega. `erp-frontend/vercel.json` fija el build de Vite y el rewrite SPA para que recargar `/ventas` o `/consulta` funcione.
+
+> `VITE_API_URL` y `VITE_PUBLIC_APP_URL` se incrustan en el build: si cambias alguna URL, vuelve a desplegar el frontend.
+
+### 4. Después del despliegue
+
+- Inicia sesión con `demo` / `Demo2026!`.
+- Actualiza la tabla **Demo en línea** de este README con las URLs finales y el campo **Website** del repositorio en GitHub.
+- Verifica `/api/empresa` en Render y una venta de prueba en el frontend. No cargues nunca datos reales en la demo.
 
 ---
 
