@@ -1,5 +1,6 @@
 # ERP Ferretería Demo — Gestión Comercial, Inventario y Facturación Electrónica
 
+[![CI](https://github.com/tony76179360/erp-FerreteriaAlex/actions/workflows/ci.yml/badge.svg)](https://github.com/tony76179360/erp-FerreteriaAlex/actions/workflows/ci.yml)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg?logo=openjdk)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1-brightgreen.svg?logo=springboot)](https://spring.io/projects/spring-boot)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg?logo=react)](https://react.dev/)
