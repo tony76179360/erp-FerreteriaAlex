@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: erp_demo
+      POSTGRES_USER: erp_demo
+      POSTGRES_PASSWORD: erp_demo_local
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed-demo.sql:/docker-entrypoint-initdb.d/02-seed-demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_demo -d erp_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./erp-backend/erp-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/erp_demo
+      SPRING_DATASOURCE_USERNAME: erp_demo
+      SPRING_DATASOURCE_PASSWORD: erp_demo_local
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SERVER_PORT: 8080
+      # Claves solo para el entorno local de demostración (32 bytes exactos).
+      APP_SECURITY_ENCRYPTION_KEY: demo-encryption-key-32bytes-demo
+      APP_ENCRYPTION_KEY: demo-encryption-key-32bytes-demo
+      APP_SEED_ADMIN_USERNAME: demo
+      APP_SEED_ADMIN_PASSWORD: Demo2026!
+      SUNAT_API_TOKEN: ""
+      SUPABASE_URL: ""
+      SUPABASE_KEY: ""
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./erp-frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

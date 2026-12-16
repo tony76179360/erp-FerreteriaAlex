@@ -1,0 +1,544 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   SISTEMA DE DISEÑO GLOBAL "DASHBOARD V18" (Obsidian #141418 + Verde Neón #9AE600)
+   Armoniza todos los módulos del ERP con la barra lateral tipo cápsula.
+   ========================================================================== */
+@theme {
+  /* Escala verde neón V18: #9AE600 como acento principal */
+  --color-brand-50: #f8ffe8;
+  --color-brand-100: #eeffc7;
+  --color-brand-200: #dcff91;
+  --color-brand-300: #c2ff4a;
+  --color-brand-400: #9ae600;
+  --color-brand-500: #6f9f00;
+  --color-brand-600: #567f00;
+  --color-brand-700: #466800;
+  --color-brand-800: #395400;
+  --color-brand-900: #2f4600;
+  --color-brand-950: #172300;
+
+  /* Reemplaza azul, índigo, violeta y púrpura por la escala verde neón */
+  --color-blue-50: #f8ffe8;
+  --color-blue-100: #eeffc7;
+  --color-blue-200: #dcff91;
+  --color-blue-300: #c2ff4a;
+  --color-blue-400: #9ae600;
+  --color-blue-500: #9ae600;
+  --color-blue-600: #567f00;
+  --color-blue-700: #466800;
+  --color-blue-800: #395400;
+  --color-blue-900: #2f4600;
+  --color-blue-950: #172300;
+
+  --color-indigo-50: #f8ffe8;
+  --color-indigo-100: #eeffc7;
+  --color-indigo-200: #dcff91;
+  --color-indigo-300: #c2ff4a;
+  --color-indigo-400: #9ae600;
+  --color-indigo-500: #9ae600;
+  --color-indigo-600: #567f00;
+  --color-indigo-700: #466800;
+  --color-indigo-800: #395400;
+  --color-indigo-900: #2f4600;
+  --color-indigo-950: #172300;
+
+  --color-violet-50: #f8ffe8;
+  --color-violet-100: #eeffc7;
+  --color-violet-200: #dcff91;
+  --color-violet-300: #c2ff4a;
+  --color-violet-400: #9ae600;
+  --color-violet-500: #9ae600;
+  --color-violet-600: #567f00;
+  --color-violet-700: #466800;
+  --color-violet-800: #395400;
+  --color-violet-900: #2f4600;
+  --color-violet-950: #172300;
+
+  --color-purple-50: #f8ffe8;
+  --color-purple-100: #eeffc7;
+  --color-purple-200: #dcff91;
+  --color-purple-300: #c2ff4a;
+  --color-purple-400: #9ae600;
+  --color-purple-500: #9ae600;
+  --color-purple-600: #567f00;
+  --color-purple-700: #466800;
+  --color-purple-800: #395400;
+  --color-purple-900: #2f4600;
+  --color-purple-950: #172300;
+
+  /* Armoniza los grises fríos (Slate) hacia la gama neutra Zinc del video V18 */
+  --color-slate-50: #f7f7f9;
+  --color-slate-100: #efeff3;
+  --color-slate-200: #e4e4e9;
+  --color-slate-300: #d4d4dc;
+  --color-slate-400: #9e9ea9;
+  --color-slate-500: #6e6e7a;
+  --color-slate-600: #52525c;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272c;
+  --color-slate-900: #18181c;
+  --color-slate-950: #0d0d11;
+}
+
+/* Botones de acción primaria en todos los módulos -> Píldora Obsidiana V18 (#141418) */
+button.bg-gradient-to-r.from-blue-600,
+button.bg-gradient-to-r.from-blue-500,
+button.bg-blue-600,
+a.bg-blue-600 {
+  background-image: none !important;
+  background-color: #141418 !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 8px 20px -4px rgba(20, 20, 24, 0.25) !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+button.bg-gradient-to-r.from-blue-600:hover,
+button.bg-gradient-to-r.from-blue-500:hover,
+button.bg-blue-600:hover,
+a.bg-blue-600:hover {
+  background-color: #27272f !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -4px rgba(20, 20, 24, 0.35) !important;
+}
+
+/* Botones que antes eran violetas en modo claro -> verde neón con texto oscuro */
+button.bg-gradient-to-r.from-indigo-600,
+button.bg-gradient-to-r.from-indigo-500,
+button.bg-gradient-to-r.from-purple-600,
+button.bg-gradient-to-r.from-purple-500,
+button.bg-gradient-to-r.from-violet-600,
+button.bg-gradient-to-r.from-violet-500 {
+  background-image: none !important;
+  background-color: #9ae600 !important;
+  color: #141418 !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 8px 20px -4px rgba(154, 230, 0, 0.35) !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+button.bg-gradient-to-r.from-indigo-600:hover,
+button.bg-gradient-to-r.from-indigo-500:hover,
+button.bg-gradient-to-r.from-purple-600:hover,
+button.bg-gradient-to-r.from-purple-500:hover,
+button.bg-gradient-to-r.from-violet-600:hover,
+button.bg-gradient-to-r.from-violet-500:hover {
+  background-color: #b3f000 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -4px rgba(154, 230, 0, 0.45) !important;
+}
+
+/* Botones sólidos que antes eran violetas -> verde neón con texto oscuro */
+button.bg-indigo-600,
+button.bg-purple-600,
+button.bg-violet-600 {
+  background-image: none !important;
+  background-color: #9ae600 !important;
+  color: #141418 !important;
+}
+
+button.bg-indigo-600:hover,
+button.bg-purple-600:hover,
+button.bg-violet-600:hover {
+  background-color: #b3f000 !important;
+}
+
+.dark button.bg-gradient-to-r.from-blue-600,
+.dark button.bg-gradient-to-r.from-blue-500,
+.dark button.bg-blue-600 {
+  background-color: #9ae600 !important;
+  color: #141418 !important;
+  box-shadow: 0 8px 20px -4px rgba(154, 230, 0, 0.35) !important;
+}
+
+.dark button.bg-gradient-to-r.from-blue-600:hover,
+.dark button.bg-gradient-to-r.from-blue-500:hover,
+.dark button.bg-blue-600:hover {
+  background-color: #b3f000 !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(158, 158, 169, 0.25);
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(158, 158, 169, 0.45);
+}
+
+/* Neon Border Animation */
+@keyframes spin-neon {
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.neon-border-active {
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.neon-border-active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: conic-gradient(from 0deg, transparent 60%, #9ae600 80%, #c2ff4a 100%);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: spin-neon 2s linear infinite;
+  z-index: 0;
+}
+
+.neon-border-active-blue {
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.neon-border-active-blue::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: conic-gradient(from 0deg, transparent 60%, #9ae600 80%, #c2ff4a 100%);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: spin-neon 2s linear infinite;
+  z-index: 0;
+}
+
+.neon-border-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: #f8ffe8;
+  border-radius: inherit;
+}
+
+/* Elegant Button with Hover Glow Effect */
+.btn-glow {
+  background-color: #141418;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-glow:hover {
+  background-color: #27272f;
+  border-color: rgba(154, 230, 0, 0.5);
+  box-shadow: 0 0 15px rgba(154, 230, 0, 0.25), 0 0 30px rgba(154, 230, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Global input styling for Dark Mode */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #18181c !important;
+  border-color: #27272c !important;
+  color: #f7f7f9 !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  background-color: #111115 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6e6e7a !important;
+}
+
+.dark select option {
+  background-color: #141418;
+  color: #f7f7f9;
+}
+
+/* Float Spotlight Animation for Login */
+@keyframes float-spotlight {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  33% { transform: translate(30px, 10px) scale(1.2); opacity: 0.8; }
+  66% { transform: translate(-10px, 30px) scale(0.9); opacity: 0.5; }
+}
+
+.animate-float-spotlight {
+  animation: float-spotlight 3s ease-in-out infinite;
+}
+
+@keyframes float-spotlight-bg {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  33% { transform: translate(150px, 80px) scale(1.4); opacity: 0.7; }
+  66% { transform: translate(-80px, 150px) scale(0.9); opacity: 0.3; }
+}
+
+.animate-float-spotlight-bg {
+  animation: float-spotlight-bg 4s ease-in-out infinite;
+}
+
+/* Dashboard V18 - Liquid Notch & Smooth Page Transitions */
+@keyframes v18-page-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.v18-page-transition {
+  animation: v18-page-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v18-spring-transition {
+  transition: all 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Curvas cóncavas (efecto líquido / gooey notch) en el borde derecho de la cápsula */
+.v18-notch-top {
+  background: radial-gradient(circle at 0 0, transparent 18px, #f7f7f9 18.5px);
+}
+
+.v18-notch-bottom {
+  background: radial-gradient(circle at 0 100%, transparent 18px, #f7f7f9 18.5px);
+}
+
+.dark .v18-notch-top {
+  background: radial-gradient(circle at 0 0, transparent 18px, #0d0d11 18.5px);
+}
+
+.dark .v18-notch-bottom {
+  background: radial-gradient(circle at 0 100%, transparent 18px, #0d0d11 18.5px);
+}
+
+
+/* ============================================================
+   MEMBRETE V18 - 3-STEP POS MORPHING & RECEIPT PAPER EDGES
+   ============================================================ */
+
+.v18-morph-card {
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Borde dentado inferior de factura / recibo (Modo Papel - Paso 3) */
+.v18-receipt-tooth {
+  background-image:
+    linear-gradient(135deg, #ffffff 50%, transparent 50%),
+    linear-gradient(225deg, #ffffff 50%, transparent 50%);
+  background-position: 0 0;
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+  height: 10px;
+  width: 100%;
+  filter: drop-shadow(0 6px 8px rgba(20, 20, 24, 0.06));
+}
+
+.dark .v18-receipt-tooth {
+  background-image:
+    linear-gradient(135deg, #18181c 50%, transparent 50%),
+    linear-gradient(225deg, #18181c 50%, transparent 50%);
+}
+
+/* Odómetro vertical animado para cambio de dígitos del Total */
+@keyframes v18-digit-roll {
+  0% {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.v18-odometer-char {
+  display: inline-block;
+  animation: v18-digit-roll 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   ANIMATED BLACK BORDER BEAM (Para botón + Nuevo Cliente)
+   ============================================================ */
+@keyframes v18-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.v18-beam-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v18-beam-button:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.v18-beam-spinner {
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    #3f3f46 285deg,
+    #18181b 330deg,
+    #000000 360deg
+  );
+  animation: v18-beam-spin 3s linear infinite;
+}
+
+.v18-beam-inner {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background-color: #9ae600;
+  color: #141418;
+  font-weight: 800;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  transition: all 0.2s ease;
+}
+
+.v18-beam-button:hover .v18-beam-inner {
+  background-color: #b3f000;
+}
+
+.dark .v18-beam-inner {
+  background-color: #9ae600;
+  color: #141418;
+}
+
+/* ============================================================
+   GLOBAL TABLE ROW HOVER - Borde y sombreado negro en la fila activa
+   ============================================================ */
+table:not([data-print] table):not(.print-container table) > tbody > tr {
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+table:not([data-print] table):not(.print-container table) > tbody > tr:not(.no-hover):hover > td:not([colspan]) {
+  background-color: rgba(20, 20, 24, 0.03) !important;
+  box-shadow: inset 0 2px 0 0 #141418, inset 0 -2px 0 0 #141418 !important;
+}
+
+table:not([data-print] table):not(.print-container table) > tbody > tr:not(.no-hover):hover > td:not([colspan]):first-child {
+  box-shadow: inset 2px 0 0 0 #141418, inset 0 2px 0 0 #141418, inset 0 -2px 0 0 #141418 !important;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+table:not([data-print] table):not(.print-container table) > tbody > tr:not(.no-hover):hover > td:not([colspan]):last-child {
+  box-shadow: inset -2px 0 0 0 #141418, inset 0 2px 0 0 #141418, inset 0 -2px 0 0 #141418 !important;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+table:not([data-print] table):not(.print-container table) > tbody > tr:not(.no-hover):hover > td:not([colspan]):first-child:last-child {
+  box-shadow: inset 0 0 0 2px #141418 !important;
+  border-radius: 8px;
+}
+
+.dark table:not([data-print] table):not(.print-container table) > tbody > tr:not(.no-hover):hover > td:not([colspan]) {
+  background-color: rgba(154, 230, 0, 0.06) !important;
+  box-shadow: inset 0 2px 0 0 #9ae600, inset 0 -2px 0 0 #9ae600 !important;
+}
+
+.dark table:not([data-print] table):not(.print-container table) > tbody > tr:not(.no-hover):hover > td:not([colspan]):first-child {
+  box-shadow: inset 2px 0 0 0 #9ae600, inset 0 2px 0 0 #9ae600, inset 0 -2px 0 0 #9ae600 !important;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.dark table:not([data-print] table):not(.print-container table) > tbody > tr:not(.no-hover):hover > td:not([colspan]):last-child {
+  box-shadow: inset -2px 0 0 0 #9ae600, inset 0 2px 0 0 #9ae600, inset 0 -2px 0 0 #9ae600 !important;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.dark table:not([data-print] table):not(.print-container table) > tbody > tr:not(.no-hover):hover > td:not([colspan]):first-child:last-child {
+  box-shadow: inset 0 0 0 2px #9ae600 !important;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   OCULTAR FLECHAS VERTICALES NATIVAS (SPINNERS) EN INPUTS NUMÉRICOS
+   ============================================================ */
+/* Chrome, Safari, Edge, Opera (WebKit / Blink) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ============================================================
+   VIEW TRANSITIONS API - Animación Circular de Cambio de Tema
+   ============================================================ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Evita que transition-colors / transition-all retrasen la captura instantánea del nuevo tema */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+

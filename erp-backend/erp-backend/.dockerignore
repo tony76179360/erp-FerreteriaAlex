@@ -1,0 +1,13 @@
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+application.properties
+application-*.properties
+sunat_files/
+*.p12
+*.pfx
+*.jar
+logs/
+*.log

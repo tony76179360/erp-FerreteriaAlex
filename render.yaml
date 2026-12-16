@@ -1,0 +1,46 @@
+databases:
+  - name: erp-ferreteria-demo-db
+    plan: free
+    databaseName: erp_demo
+    user: erp_demo
+
+services:
+  - type: web
+    name: erp-ferreteria-demo-api
+    runtime: docker
+    plan: free
+    dockerContext: ./erp-backend/erp-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/empresa
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: erp-ferreteria-demo-db
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: erp-ferreteria-demo-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: erp-ferreteria-demo-db
+          property: password
+      - key: SPRING_JPA_HIBERNATE_DDL_AUTO
+        value: update
+      - key: SERVER_PORT
+        value: "10000"
+      # Claves de demostración (32 bytes exactos). No usar en producción.
+      - key: APP_SECURITY_ENCRYPTION_KEY
+        value: demo-encryption-key-32bytes-demo
+      - key: APP_ENCRYPTION_KEY
+        value: demo-encryption-key-32bytes-demo
+      - key: APP_SEED_ADMIN_USERNAME
+        value: demo
+      - key: APP_SEED_ADMIN_PASSWORD
+        value: Demo2026!
+      - key: SUNAT_API_TOKEN
+        value: ""
+      - key: SUPABASE_URL
+        value: ""
+      - key: SUPABASE_KEY
+        value: ""

@@ -1,0 +1,43 @@
+# ============================================================
+# ERP Ferretería - Plantilla de configuración
+# Copia este archivo como application.properties o define
+# estas propiedades mediante variables de entorno.
+# ============================================================
+
+# --- Base de datos PostgreSQL ---
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/erp_demo}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password=${DB_PASSWORD:cambia-esta-contrasena}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# --- JPA / Hibernate ---
+spring.jpa.hibernate.ddl-auto=${JPA_DDL_AUTO:update}
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.default_batch_fetch_size=100
+
+# --- Servidor ---
+server.port=${SERVER_PORT:${PORT:8080}}
+
+# --- Cifrado de campos sensibles ---
+# Clave de exactamente 32 bytes. Genera una con:
+# openssl rand -hex 16
+app.security.encryption.key=${APP_SECURITY_ENCRYPTION_KEY:cambia-esto-genera-tu-clave-32b!}
+app.encryption.key=${APP_ENCRYPTION_KEY:cambia-esto-genera-tu-clave-32b!}
+
+# --- Integraciones opcionales (déjalas vacías para deshabilitarlas) ---
+# Token de Decolecta / consulta RENIEC-SUNAT
+sunat.api.token=${SUNAT_API_TOKEN:}
+# Supabase Storage para almacenar XML/CDR
+supabase.url=${SUPABASE_URL:}
+supabase.key=${SUPABASE_KEY:}
+supabase.bucket=${SUPABASE_BUCKET:comprobantes}
+
+# --- Usuario inicial (solo se crea si la tabla de usuarios está vacía) ---
+app.seed.admin.username=${APP_SEED_ADMIN_USERNAME:}
+app.seed.admin.password=${APP_SEED_ADMIN_PASSWORD:}
+
+# --- Compresión ---
+server.compression.enabled=true
+server.compression.mime-types=text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,image/svg+xml
+server.compression.min-response-size=1024
