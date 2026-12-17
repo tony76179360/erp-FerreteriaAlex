@@ -276,9 +276,10 @@ const ConsultaCPE = () => {
             return;
         }
 
-        const correlativoPad = searchForm.numero.trim().padStart(8, '0');
+        const correlativoDigitos = searchForm.numero.trim().replace(/\D/g, '');
+        const correlativoPad = correlativoDigitos.padStart(6, '0');
         const serieLimpia = (searchForm.serie || 'B001').trim().toUpperCase();
-        const numeroCompleto = `${serieLimpia}-${correlativoPad}`;
+        let numeroCompleto = `${serieLimpia}-${correlativoPad}`;
         const nombreArchivoBase = `${searchForm.rucEmisor}-${searchForm.tipoComprobante}-${numeroCompleto}`;
 
         const supabaseXmlUrl = SUPABASE_PROJECT_URL
@@ -326,10 +327,14 @@ const ConsultaCPE = () => {
 
                     if (res.ok) {
                         const data = await res.json();
-                        const found = data.find(v => 
-                            (v.numeroComprobante && v.numeroComprobante.toUpperCase() === numeroCompleto.toUpperCase()) ||
-                            (v.numeroComprobante && v.numeroComprobante.endsWith(searchForm.numero.trim()))
-                        );
+                        const correlativoBuscado = parseInt(correlativoDigitos || 'NaN', 10);
+                        const found = data.find(v => {
+                            const numeroVenta = String(v.numeroComprobante || '').trim().toUpperCase();
+                            const [serieVenta, correlativoVenta] = numeroVenta.split('-');
+                            if (serieVenta !== serieLimpia) return false;
+                            const correlativoNum = parseInt(String(correlativoVenta || '').replace(/\D/g, ''), 10);
+                            return !Number.isNaN(correlativoBuscado) && correlativoNum === correlativoBuscado;
+                        });
                         if (found?.id) {
                             try {
                                 const resDet = await fetch(`${baseHost}/api/ventas/${found.id}`);
@@ -346,6 +351,10 @@ const ConsultaCPE = () => {
                 } catch (errApi) {
                     // API local no disponible o bloqueada por navegador (normal en Vercel / HTTPS)
                 }
+            }
+
+            if (ventaLocal?.numeroComprobante) {
+                numeroCompleto = ventaLocal.numeroComprobante;
             }
 
             // Si no tenemos XML parseado pero sí backend local con XML guardado
