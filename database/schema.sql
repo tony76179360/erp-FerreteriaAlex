@@ -719,7 +719,7 @@ CREATE TABLE public.movimientos_inventario (
     referencia character varying(255),
     stock_anterior numeric(17,3) NOT NULL,
     stock_nuevo numeric(17,3) NOT NULL,
-    tipo_movimiento public.tipomovimiento NOT NULL,
+    tipo_movimiento public.tipo_movimiento_enum NOT NULL,
     producto_id bigint NOT NULL
 );
 
