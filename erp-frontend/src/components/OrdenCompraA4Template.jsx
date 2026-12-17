@@ -1,5 +1,5 @@
 import React, { useState, useEffect, forwardRef } from 'react';
-import logoFe from '../assets/logo-demo.svg';
+import logoFe from '../assets/logo-alex.png';
 import { EMPRESA_DEMO } from '../config/demo';
 import { getConfiguracionSunat } from '../services/SunatConfigService';
 import { obtenerAbreviaturaUnidad } from '../utils/unidadUtils';

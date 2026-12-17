@@ -1,6 +1,6 @@
 import React, { useState, useEffect, forwardRef } from 'react';
 import QRCode from 'react-qr-code';
-import logoFe from '../assets/logo-demo.svg';
+import logoFe from '../assets/logo-alex.png';
 import { EMPRESA_DEMO, CONSULTA_URL } from '../config/demo';
 import { getConfiguracionSunat } from '../services/SunatConfigService';
 import { numeroALetras } from '../utils/numeroALetras';

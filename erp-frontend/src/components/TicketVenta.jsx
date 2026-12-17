@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { Printer, X, Download, Loader2, FileText, Receipt, MessageCircle, Mail, FileCode, CheckCircle2, Clock, AlertOctagon } from 'lucide-react';
 import QRCode from 'react-qr-code';
-import logoFe from '../assets/logo-demo.svg';
+import logoFe from '../assets/logo-alex.png';
 import { EMPRESA_DEMO, CONSULTA_URL } from '../config/demo';
 import FacturaA4Template from './FacturaA4Template';
 import ComunicacionesModal from './ComunicacionesModal';
@@ -271,7 +271,7 @@ const TicketVenta = ({ venta, onClose, initialFormat }) => {
                             <div className="text-center mb-2">
                                 <img
                                     src={logoFe}
-                                    alt="Ferretería Demo"
+                                    alt="Ferretería Alex"
                                     className="block mx-auto max-w-full"
                                     style={{ width: '30mm', height: 'auto', transform: 'scaleX(1.38)' }}
                                 />

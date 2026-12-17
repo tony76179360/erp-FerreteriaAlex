@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { Download, Printer, Edit3, X, Loader2, FileText, CheckCircle2, Building2, MessageCircle, Mail, XCircle, Clock } from 'lucide-react';
-import logo from '../assets/logo-demo.svg';
+import logo from '../assets/logo-alex.png';
 import { EMPRESA_DEMO, CONSULTA_URL } from '../config/demo';
 import yapeLogo from '../assets/yape.png';
 import bcpLogo from '../assets/bcp.png';
@@ -335,7 +335,7 @@ const CotizacionPrintTemplate = ({ cotizacion, onCerrar, onEditar, autoDownload 
                             <div className="w-24 sm:w-28 shrink-0 flex items-center justify-center">
                                 <img 
                                     src={logo} 
-                                    alt="Ferretería Demo" 
+                                    alt="Ferretería Alex" 
                                     className="max-h-24 max-w-full object-contain" 
                                 />
                             </div>
