@@ -30,7 +30,9 @@ services:
       - key: SPRING_DATASOURCE_PASSWORD
         sync: false
       - key: SPRING_JPA_HIBERNATE_DDL_AUTO
-        value: update
+        # Evita que Hibernate modifique el esquema cargado por schema.sql
+        # (con "update" eliminó columnas enum de ventas que no coincidían de tipo).
+        value: none
       - key: SERVER_PORT
         value: "10000"
       # Límites para caber en el plan free de Render (512 MB RAM / 0.1 CPU).

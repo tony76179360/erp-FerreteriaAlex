@@ -24,7 +24,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/erp_demo
       SPRING_DATASOURCE_USERNAME: erp_demo
       SPRING_DATASOURCE_PASSWORD: erp_demo_local
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
       SERVER_PORT: 8080
       # Claves solo para el entorno local de demostración (32 bytes exactos).
       APP_SECURITY_ENCRYPTION_KEY: demo-encryption-key-32bytes-demo

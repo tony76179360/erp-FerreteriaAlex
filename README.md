@@ -157,7 +157,7 @@ Edita `application.properties` o define variables de entorno. Para el entorno de
 SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/erp_demo
 SPRING_DATASOURCE_USERNAME=postgres
 SPRING_DATASOURCE_PASSWORD=tu_password
-SPRING_JPA_HIBERNATE_DDL_AUTO=update
+SPRING_JPA_HIBERNATE_DDL_AUTO=none
 SERVER_PORT=8080
 APP_SECURITY_ENCRYPTION_KEY=demo-encryption-key-32bytes-demo
 APP_ENCRYPTION_KEY=demo-encryption-key-32bytes-demo
@@ -169,6 +169,8 @@ SUPABASE_KEY=
 ```
 
 > Las claves de cifrado deben tener **exactamente 32 bytes**. En producción genera claves propias y no las versiones en el repositorio. Si cambias la clave de cifrado de una base con datos existentes, deberás migrar/re-encriptar los campos sensibles.
+>
+> Mantén `SPRING_JPA_HIBERNATE_DDL_AUTO=none` (valor por defecto en `application.properties.example`): el esquema ya viene definido en `database/schema.sql` y Hibernate con `update` puede eliminar columnas de tipo enum.
 
 ```bash
 ./mvnw spring-boot:run
@@ -201,7 +203,7 @@ Abre `http://localhost:5173` e inicia sesión con `demo` / `Demo2026!`.
 | `SPRING_DATASOURCE_URL` | URL de PostgreSQL. Acepta `jdbc:postgresql://...` o `postgresql://...` (el backend añade el prefijo `jdbc:`). Sin usuario ni contraseña embebidos | `jdbc:postgresql://localhost:5432/erp_demo` |
 | `SPRING_DATASOURCE_USERNAME` | Usuario de base de datos | `postgres` |
 | `SPRING_DATASOURCE_PASSWORD` | Contraseña de base de datos | _(definir)_ |
-| `SPRING_JPA_HIBERNATE_DDL_AUTO` | Estrategia de esquema | `update` |
+| `SPRING_JPA_HIBERNATE_DDL_AUTO` | Estrategia de esquema. Debe ser `none`: el esquema se carga con `database/schema.sql` y `update` puede eliminar columnas enum | `none` |
 | `SERVER_PORT` | Puerto HTTP (en Render: `10000`) | `8080` |
 | `JAVA_TOOL_OPTIONS` | Opciones de la JVM (en Render free: `-Xmx280m -XX:MaxMetaspaceSize=112m -XX:ReservedCodeCacheSize=48m -XX:+UseSerialGC -Xss512k`) | _(opcional en local)_ |
 | `APP_SECURITY_ENCRYPTION_KEY` | Clave AES-256 (32 bytes) para campos de entidades | `demo-encryption-key-32bytes-demo` |

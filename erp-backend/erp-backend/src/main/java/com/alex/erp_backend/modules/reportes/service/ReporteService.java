@@ -89,7 +89,7 @@ public class ReporteService {
     public List<ReporteKardexDTO> getKardex(Long productoId, String fechaInicio, String fechaFin, String tipoMovimiento, String search, Integer limit) {
         StringBuilder sql = new StringBuilder(
             "SELECT m.id, m.created_at, m.tipo_movimiento, m.cantidad, m.stock_anterior, " +
-            "m.stock_nuevo, m.costo_unitario, COALESCE(NULLIF(m.referencia, ''), m.observacion) AS referencia, m.producto_id, " +
+            "m.stock_nuevo, m.costo_unitario, COALESCE(NULLIF(m.referencia, ''), '') AS referencia, m.producto_id, " +
             "p.codigo as producto_codigo, p.nombre_corto as producto_nombre " +
             "FROM movimientos_inventario m " +
             "JOIN productos p ON m.producto_id = p.id " +
@@ -120,7 +120,7 @@ public class ReporteService {
 
         if (search != null && !search.trim().isEmpty()) {
             String term = "%" + search.trim().toLowerCase() + "%";
-            sql.append("AND (LOWER(p.codigo) LIKE ? OR LOWER(p.nombre_corto) LIKE ? OR LOWER(COALESCE(NULLIF(m.referencia, ''), m.observacion, '')) LIKE ?) ");
+            sql.append("AND (LOWER(p.codigo) LIKE ? OR LOWER(p.nombre_corto) LIKE ? OR LOWER(COALESCE(m.referencia, '')) LIKE ?) ");
             params.add(term);
             params.add(term);
             params.add(term);
