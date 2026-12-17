@@ -7,7 +7,7 @@ import { API_BASE_URL } from '../services/apiConfig';
 import { getClienteByNumeroDocumento, actualizarContactoCliente } from '../services/ClienteService';
 import { formatearDescripcionComprobante } from '../utils/comboUtils';
 import { getClienteDocumentoInfo, getClienteNombreImpresion } from '../utils/clienteDocumentoUtils';
-import { EMPRESA_DEMO, CONSULTA_URL } from '../config/demo';
+import { EMPRESA_DEMO, CONSULTA_URL, buildDemoConsultaUrl } from '../config/demo';
 
 const ComunicacionesModal = ({ isOpen, onClose, venta, type = 'WHATSAPP', onGeneratePdfBlob, documentoNombre }) => {
     const [target, setTarget] = useState('');
@@ -249,11 +249,8 @@ const ComunicacionesModal = ({ isOpen, onClose, venta, type = 'WHATSAPP', onGene
         if (!isNotaVenta) {
             try {
                 const fechaStr = (typeof fechaVal === 'string' ? fechaVal : (fechaVal instanceof Date ? fechaVal.toISOString() : String(fechaVal || ''))).substring(0, 10);
-                const qrCodDoc = infoDoc.codigoSunat;
-                const qrNumDoc = infoDoc.numeroMostrar === '-' ? '00000000' : infoDoc.numeroMostrar;
-                const qrData = venta.hashCpe 
-                    ? `${EMPRESA_DEMO.ruc}|${isFactura ? '01' : '03'}|${numDoc}|${igv.toFixed(2)}|${total.toFixed(2)}|${fechaStr}|${qrCodDoc}|${qrNumDoc}|${venta.hashCpe}|`
-                    : `${EMPRESA_DEMO.ruc}|${isFactura ? '01' : '03'}|${numDoc}|${igv.toFixed(2)}|${total.toFixed(2)}|${fechaStr}|${qrCodDoc}|${qrNumDoc}|`;
+                const numeroCpe = venta.numeroComprobante || venta.numeroDocumento || numDoc;
+                const qrData = buildDemoConsultaUrl(isFactura ? '01' : '03', numeroCpe);
                 
                 const qrDataUrl = await QRCode.toDataURL(qrData, { margin: 1, scale: 4 });
                 doc.addImage(qrDataUrl, 'PNG', 26, y, 28, 28);

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, forwardRef } from 'react';
 import QRCode from 'react-qr-code';
 import logoFe from '../assets/logo-alex.png';
-import { EMPRESA_DEMO, CONSULTA_URL } from '../config/demo';
+import { EMPRESA_DEMO, CONSULTA_URL, buildDemoConsultaUrl } from '../config/demo';
 import { getConfiguracionSunat } from '../services/SunatConfigService';
 import { numeroALetras } from '../utils/numeroALetras';
 import { formatearDescripcionComprobante } from '../utils/comboUtils';
@@ -88,9 +88,8 @@ const FacturaA4Template = forwardRef(({ venta }, ref) => {
     const montoRetencion = Number(venta.montoRetencion || 0);
     const netoPagar = total - montoRetencion;
 
-    // Trama QR oficial SUNAT
-    const fechaISO = (typeof venta.fecha === 'string' ? venta.fecha : fechaObj.toISOString()).substring(0, 10);
-    const qrData = `${empresa.ruc}|${codigoTipoCpe}|${numDoc}|${igv.toFixed(2)}|${total.toFixed(2)}|${fechaISO}|${tipoDocIdentidad}|${clienteDoc}|${venta.hashCpe || ''}|`;
+    // QR de demostración: abre la página pública de consulta del demo con el comprobante precargado
+    const qrData = buildDemoConsultaUrl(codigoTipoCpe, numDoc);
 
     // Filtramos los ítems excluyendo los que son accesorios puros para renderizarlos anidados al principal
     const itemsPrincipales = (venta.detalles || []).filter(item => !item.esAccesorio);

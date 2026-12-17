@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import { Download, Printer, X, Loader2, FileText, Receipt, HandCoins, MessageCircle, Mail, Clock, CheckCircle2, FileCode } from 'lucide-react';
 import QRCode from 'react-qr-code';
 import logoFe from '../assets/logo-alex.png';
-import { EMPRESA_DEMO } from '../config/demo';
+import { EMPRESA_DEMO, CONSULTA_URL, buildDemoConsultaUrl } from '../config/demo';
 import FacturaA4Template from './FacturaA4Template';
 import ComunicacionesModal from './ComunicacionesModal';
 import { downloadXML } from '../services/VentaService';
@@ -502,7 +502,7 @@ const ComprobantePrintTemplate = ({ venta, onCerrar, onCobrar, autoDownload = fa
                             {!isNotaVenta && (
                                 <div className="w-28 h-28 mb-1 p-1 bg-white border border-gray-200 rounded-lg">
                                     <QRCode
-                                        value={`${EMPRESA_DEMO.ruc}|${isFactura ? '01' : '03'}|${numDoc}|${Number(venta.igv || 0).toFixed(2)}|${totalVenta.toFixed(2)}|${(typeof venta.fecha === 'string' ? venta.fecha : (venta.fecha instanceof Date ? venta.fecha.toISOString() : String(venta.fecha || ''))).substring(0, 10)}|${infoDocCliente.codigoSunat}|${infoDocCliente.numeroMostrar === '-' ? '00000000' : infoDocCliente.numeroMostrar}|${venta.hashCpe || ''}|`}
+                                        value={buildDemoConsultaUrl(isFactura ? '01' : '03', numDoc)}
                                         size={104}
                                         level="M"
                                         className="w-full h-full"

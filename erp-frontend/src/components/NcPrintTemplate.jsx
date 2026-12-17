@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { getConfiguracionSunat } from '../services/SunatConfigService';
 import { obtenerAbreviaturaUnidad } from '../utils/unidadUtils';
 import QRCode from 'react-qr-code';
+import { buildDemoConsultaUrl } from '../config/demo';
 
 const NcPrintTemplate = ({ nc, onCerrar }) => {
     const [empresa, setEmpresa] = useState(null);
@@ -38,7 +39,7 @@ const NcPrintTemplate = ({ nc, onCerrar }) => {
     const docDestinatario = nc.clienteDocumento;
     const tipoDocDestinatario = docDestinatario.length === 11 ? '6' : '1'; // 6 = RUC, 1 = DNI
     
-    const qrData = `${empresa.ruc}|07|${serie}|${numero}|${nc.igv.toFixed(2)}|${nc.total.toFixed(2)}|${fechaEmision}|${tipoDocDestinatario}|${docDestinatario}|${nc.hashCpe || ''}|`;
+    const qrData = buildDemoConsultaUrl('07', nc.numeroDocumento);
 
     return (
         <div className="fixed inset-0 z-50 bg-gray-500 overflow-auto flex justify-center print:bg-white print:p-0 p-4">

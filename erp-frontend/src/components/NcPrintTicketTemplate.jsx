@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom';
 import { Printer, X, Download, Loader2, FileCode } from 'lucide-react';
-import { EMPRESA_DEMO, CONSULTA_URL } from '../config/demo';
+import { EMPRESA_DEMO, CONSULTA_URL, buildDemoConsultaUrl } from '../config/demo';
 import { getConfiguracionSunat } from '../services/SunatConfigService';
 import NotaCreditoService from '../services/NotaCreditoService';
 import { toast } from 'sonner';
@@ -75,7 +75,7 @@ const NcPrintTicketTemplate = ({ nc, onCerrar }) => {
     const docDestinatario = nc.clienteDocumento || '';
     const tipoDocDestinatario = docDestinatario.length === 11 ? '6' : '1'; 
     
-    const qrData = `${empresa.ruc}|07|${serie}|${numero}|${(nc.igv || 0).toFixed(2)}|${(nc.total || 0).toFixed(2)}|${fechaEmision}|${tipoDocDestinatario}|${docDestinatario}|${nc.hashCpe || ''}|`;
+    const qrData = buildDemoConsultaUrl('07', nc.numeroDocumento);
 
     const handleImprimir = () => {
         setTimeout(() => {
