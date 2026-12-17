@@ -15,7 +15,7 @@ services:
     plan: free
     region: oregon
     dockerContext: ./erp-backend/erp-backend
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: ./erp-backend/erp-backend/Dockerfile
     healthCheckPath: /api/empresa
     autoDeploy: true
     envVars:
