@@ -16,13 +16,16 @@
 
 | Servicio | Enlace |
 | :--- | :--- |
-| Frontend (Vercel) | _Pendiente de publicar: añadir URL tras el despliegue_ |
-| API (Render) | _Pendiente de publicar: añadir URL tras el despliegue_ |
+| Frontend (Vercel) | https://erp-ferreteria-demo.vercel.app |
+| API (Render) | https://erp-ferreteria-demo-api.onrender.com |
+| Healthcheck API | https://erp-ferreteria-demo-api.onrender.com/api/empresa |
 
 **Acceso de demostración:**
 
 - Usuario: `demo`
 - Contraseña: `Demo2026!`
+
+> La API corre en el plan free de Render y se duerme tras 15 minutos sin tráfico: la primera petición puede tardar hasta ~2 minutos en despertarla. Si el login no responde de inmediato, espera un momento y reintenta.
 
 > Los datos de empresa, clientes, proveedores, productos y ventas son completamente ficticios. Las integraciones externas (SUNAT, SMTP, WhatsApp y Supabase Storage) están deshabilitadas en la demo.
 
@@ -259,7 +262,7 @@ psql "postgresql://USUARIO:CONTRASENA@HOST/DB?sslmode=require" -v ON_ERROR_STOP=
 
    El backend convierte automáticamente el prefijo `postgresql://` a `jdbc:postgresql://`; también puedes pegar directamente la URL con prefijo `jdbc:`. El usuario y la contraseña van siempre en sus variables separadas.
 3. Espera el primer despliegue y comprueba que `https://<servicio>.onrender.com/api/empresa` devuelve `200` con los datos de `FERRETERÍA DEMO S.A.C.`.
-4. El plan free duerme el servicio tras 15 minutos sin tráfico: la primera petición puede tardar alrededor de un minuto en despertarlo. Al abrir la demo, espera ese primer arranque antes de iniciar sesión.
+4. El plan free duerme el servicio tras 15 minutos sin tráfico: la primera petición puede tardar hasta ~2 minutos en despertarlo. Al abrir la demo, espera ese primer arranque antes de iniciar sesión.
 
 > `render.yaml` ya fija `-Xmx280m` y metaspace reducido para caber en los 512 MB del plan free, además de `SERVER_PORT=10000` para que Render enrute el tráfico al puerto correcto.
 
